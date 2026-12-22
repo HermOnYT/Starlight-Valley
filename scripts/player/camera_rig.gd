@@ -8,6 +8,7 @@ var yaw := PI
 var pitch := -0.22
 var zoom := 1.0
 var enabled := true
+var partner: Node3D ## who the player is talking to
 var cam := Camera3D.new()
 var _idle := 9.0
 var _dist := 5.0
@@ -41,6 +42,19 @@ func _unhandled_input(e: InputEvent) -> void:
 			zoom = minf(2.0, zoom * 1.1)
 
 
+## Over-the-shoulder view that leaves room for the dialogue panel.
+func _conversation(delta: float) -> void:
+	var face := partner.global_position + Vector3.UP * 1.50
+	var d := target.global_position - partner.global_position
+	d.y = 0.0
+	var out := d.normalized().rotated(Vector3.UP, 0.55)
+	var want := face + out * 2.15 + Vector3.UP * 0.06
+	var k := 1.0 - exp(-7.0 * delta)
+	cam.global_position = cam.global_position.lerp(want, k)
+	cam.look_at(cam.global_position + (-cam.global_basis.z).slerp((face + Vector3.DOWN * 0.24 - cam.global_position).normalized(), k))
+	cam.fov = lerpf(cam.fov, 42.0, k)
+
+
 func snap() -> void:
 	_focus = _anchor()
 	_dist = 5.0
@@ -57,6 +71,12 @@ func _anchor() -> Vector3:
 func _process(delta: float) -> void:
 	if target == null or not enabled:
 		return
+	if partner:
+		if Main.ui.page == "talk":
+			_conversation(delta)
+			return
+		partner = null
+		snap()
 	_idle += delta
 	var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	if stick.length() > 0.12:

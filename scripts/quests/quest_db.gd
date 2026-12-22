@@ -34,7 +34,7 @@ const ALL := {
 		xp = 200, coins = 150, next = ["wild_grey"]},
 	"wild_grey": {title = "The Grey on the Hill", giver = "bram", text = "A riderless Icelandic has been grazing near the stones since the thaw. Someone patient could win it over.",
 		steps = [{t = "befriend", id = "wild_icelandic", text = "Befriend the wild Icelandic near the Singing Stones"}],
-		xp = 220, coins = 0, horse = "icelandic", next = []},
+		xp = 220, coins = 100, next = []},
 	"blossom": {title = "Orchard Errands", giver = "odette", text = "Odette's pies need apples and the orchard ladder needs someone braver than Odette.",
 		steps = [{t = "talk", id = "odette", text = "Talk to Odette in Larkmere"}, {t = "reach", id = "orchard", text = "Ride to Blossom Orchard"}, {t = "talk", id = "odette", text = "Return to Odette"}],
 		xp = 100, coins = 70, items = {"star_biscuit": 3, "apple": 5}, next = ["coast"]},

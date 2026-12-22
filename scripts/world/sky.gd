@@ -5,10 +5,10 @@ extends Node3D
 const DAY_MINUTES := 26.0
 # sun height -> [sun colour, sun energy, zenith, horizon, ambient energy, fog density x1000]
 const KEYS := [
-	[-0.35, Color("4f6aa8"), 0.28, Color("060b1c"), Color("16233f"), 0.55, 0.55],
-	[-0.08, Color("7a6f9c"), 0.22, Color("1a2550"), Color("8a5f72"), 0.60, 1.1],
-	[0.04, Color("ffb27c"), 0.95, Color("405f9c"), Color("f0b795"), 0.75, 1.5],
-	[0.20, Color("ffd0a0"), 1.65, Color("3b6fb4"), Color("ecc9a2"), 0.85, 0.95],
+	[-0.35, Color("9ab8f2"), 1.15, Color("0f1b42"), Color("2b4170"), 3.6, 0.55],
+	[-0.08, Color("b094c4"), 0.85, Color("33468a"), Color("d08e7e"), 3.3, 0.9],
+	[0.04, Color("ffb27c"), 0.95, Color("416bb0"), Color("ffc08a"), 1.15, 1.0],
+	[0.20, Color("ffd0a0"), 1.65, Color("3b6fb4"), Color("f3cf9f"), 0.95, 0.95],
 	[0.45, Color("ffe6c4"), 2.05, Color("2f6fc0"), Color("b9d3e6"), 0.95, 0.55],
 	[1.00, Color("fff2dc"), 2.20, Color("2a68bd"), Color("a9cbe6"), 1.0, 0.45],
 ]
@@ -70,7 +70,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if running:
-		hour = fposmod(hour + delta * 24.0 / (DAY_MINUTES * 60.0), 24.0)
+		hour = fposmod(hour + delta * 24.0 / (DAY_MINUTES * 60.0) * (1.0 + night), 24.0)
 	_refresh -= delta
 	if _refresh <= 0.0:
 		_refresh = 0.05

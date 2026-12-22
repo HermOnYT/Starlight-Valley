@@ -6,7 +6,7 @@ uniform sampler2DArray albedo_set : source_color, filter_linear_mipmap_anisotrop
 uniform sampler2DArray normal_set : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2DArray orm_set : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec3 lod_origin;
-const float SCALE[8] = float[](0.36, 0.33, 0.30, 0.42, 0.40, 0.30, 0.16, 0.45);
+const float SCALE[8] = float[](0.36, 0.33, 0.30, 0.42, 0.68, 0.30, 0.16, 0.45);
 varying vec3 wpos;
 
 void vertex() {

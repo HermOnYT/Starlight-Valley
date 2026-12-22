@@ -103,7 +103,7 @@ func place(asset: String, x: float, z: float, yaw: float, up := 0.0) -> Node3D:
 	for l: Node3D in n.find_children("light_*", "", true, false):
 		var o := OmniLight3D.new()
 		var indoor: bool = asset in ["stable_main", "covered_arena", "barn_hay"]
-		o.light_color = Color("ffbf7a")
+		o.light_color = Color("ffcd98")
 		o.omni_range = 16.0 if asset == "covered_arena" else (60.0 if asset == "lighthouse" else 8.0)
 		o.set_meta("base", (2.4 if indoor else 2.0) * (2.5 if asset == "covered_arena" else 1.0))
 		o.set_meta("day", 0.75 if indoor else 0.0)

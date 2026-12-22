@@ -222,14 +222,9 @@ func _make_gates() -> void:
 			var fw := World.at(g.to_global(f.position).x, g.to_global(f.position).z)
 			f.position.y = fw.y - g.position.y
 			g.add_child(f)
-		var l := Label3D.new()
-		l.text = "✦"
-		l.font_size = 300
-		l.pixel_size = 0.005
-		l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		l.modulate = Color("ffdc8a")
-		l.outline_modulate = Color("ffffff30")
-		l.position.y = 2.9
+		var l := MeshInstance3D.new()
+		l.mesh = Icon.star_mesh(0.62, Color("ffe9a8"), Color("ffb938"))
+		l.position.y = 3.3
 		g.add_child(l)
 		g.visible = false
 		_gates.append(g)

@@ -12,7 +12,7 @@ signal look_changed
 signal location_found(loc: Dictionary)
 signal happened(type: String, id: String, amount: float)
 
-const FILE := "user://save.json"
+var FILE := "user://save.json" ## the playtester points this elsewhere
 const VERSION := 1
 const SKILLS := {
 	"balance": {name = "Balance", text = "Quicker, tighter turns at every pace.", max = 5},
@@ -211,6 +211,7 @@ func start_quest(id: String) -> void:
 	s.tracked = id
 	Audio.play("quest_new")
 	toast.emit("New quest: " + QuestDB.ALL[id].title, "quest")
+	_skip_won.call_deferred(id)
 	quest_changed.emit(id)
 
 
@@ -234,6 +235,13 @@ func event(type: String, id := "any", amount := 1.0) -> void:
 		quest_changed.emit(q)
 
 
+## Medals won before the quest asked for them still count.
+func _skip_won(q: String) -> void:
+	if s.quests.has(q) and quest_step(q).t == "medal" and s.medals.has(quest_step(q).id):
+		_advance(q)
+		quest_changed.emit(q)
+
+
 func _advance(q: String) -> void:
 	var def: Dictionary = QuestDB.ALL[q]
 	s.quests[q].step = int(s.quests[q].step) + 1
@@ -244,6 +252,7 @@ func _advance(q: String) -> void:
 		if st.t == "shrine":
 			s.quests[q].n = float(s.shrines.size())
 		Audio.play("ui_open")
+		_skip_won.call_deferred(q)
 		return
 	s.quests.erase(q)
 	s.done.append(q)

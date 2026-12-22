@@ -97,6 +97,7 @@ func apply_look(l: Dictionary) -> void:
 	bottom.set_shader_parameter("color", Color(look.bottom_color))
 	bottom.set_shader_parameter("denim", 1.0 if look.bottom == "Jeans" else 0.0)
 	bottom.set_shader_parameter("under_jacket", 1.0 if look.top == "Jacket" else 0.0)
+	bottom.set_shader_parameter("cut", {"Polo": 0.968, "Jumper": 0.945}.get(look.top, 2.0))
 	part(look.bottom).set_surface_override_material(0, bottom)
 	part(look.boots).set_surface_override_material(0, _cloth(look.boots_color, 0.32, 6.0, 0.15))
 	part("Forearms").visible = look.top == "Polo"

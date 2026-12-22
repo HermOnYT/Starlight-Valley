@@ -51,6 +51,7 @@ var _own := false
 var _act_left := 0.0
 var _surface := "grass"
 var _far := false
+var _stuck := 0.0
 
 
 static func create(p_data: Dictionary, owned := false) -> Horse:
@@ -256,8 +257,17 @@ func _move(delta: float) -> void:
 	if get_slide_collision_count() > 0 and not air:
 		var real := (global_position - before).length() / delta
 		speed = signf(speed) * minf(absf(speed), real + 0.6)
-		if absf(speed) < 0.7 and gait > 0 and real < 0.25:
+		_stuck = _stuck + delta if real < 0.25 else 0.0
+		if _stuck > 1.6:
 			gait = 0
+		elif gait > 0:
+			# step around whatever is in the way instead of pushing against it
+			var n := get_slide_collision(0).get_normal()
+			if n.dot(f) < -0.25:
+				var side := f.cross(n).y
+				rotation.y -= (signf(side) if absf(side) > 0.05 else signf(steer + 0.01)) * 1.5 * delta
+	else:
+		_stuck = 0.0
 	p = global_position
 	var s: float = visual.info.scale
 	var hf := _height(p + f * 0.72 * s)
@@ -304,7 +314,7 @@ func can_jump() -> bool:
 func jump() -> void:
 	if not can_jump():
 		return
-	var peak := 0.92 + clampf((speed - 3.0) * 0.055, 0.0, 0.42) + ((Game.s.skills.eye * 0.035 + Game.stat(data, "agility") * 0.012) if _own else 0.05)
+	var peak: float = 0.92 + clampf((speed - 3.0) * 0.055, 0.0, 0.42) + ((Game.s.skills.eye * 0.035 + Game.stat(data, "agility") * 0.012) if _own else 0.05)
 	vy = sqrt(2.0 * G * peak)
 	air = true
 	air_time = 0.0
