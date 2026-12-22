@@ -11,7 +11,9 @@ Every model, texture, animation, sound and piece of music in this repository was
 
 ## Play
 
-Run `build/windows/StarlightValley.exe`. Keep `StarlightValley.pck` next to it. Neither Godot nor Blender is needed. The build folder is not stored in git; see "Export" to make one.
+**[Download the game for Windows](https://github.com/HermOnYT/Starlight-Valley/releases/latest/download/StarlightValley-Windows.zip)** (237 MB), unzip it, and run `StarlightValley.exe`. Keep `StarlightValley.pck` next to it. Nothing else to install or build.
+
+The exe is not code-signed, so Windows may show a SmartScreen warning the first time: choose "More info", then "Run anyway".
 
 Needs Windows 10 or 11 (64-bit) and a graphics card with Vulkan 1.2 support.
 
