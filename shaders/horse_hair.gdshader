@@ -23,7 +23,7 @@ void fragment() {
 	c *= 0.80 + 0.4 * COLOR.b;
 	c *= mix(0.45, 1.0, smoothstep(0.0, 0.18, tipw));
 	ALBEDO = c;
-	ROUGHNESS = 0.42 + 0.25 * t.g; SPECULAR = 0.45;
+	ROUGHNESS = 0.42 + 0.25 * t.g; SPECULAR = 0.35;
 	ANISOTROPY = 0.75; ANISOTROPY_FLOW = vec2(0.0, 1.0);
 	float mip = textureQueryLod(strands, UV).x;
 	ALPHA = clamp(t.a * (1.0 + mip * 0.35), 0.0, 1.0);
@@ -31,5 +31,5 @@ void fragment() {
 	ALPHA_ANTIALIASING_EDGE = 0.3; ALPHA_TEXTURE_COORDINATE = UV * vec2(textureSize(strands, 0));
 	BACKLIGHT = c * 0.5;
 	AO = mix(0.55, 1.0, t.b);
-	if (!FRONT_FACING) NORMAL = -NORMAL;
+	NORMAL = normalize(vec3(NORMAL.xy, abs(NORMAL.z) + 0.15)); // cards share the sculpt's normals: keep them facing the viewer
 }

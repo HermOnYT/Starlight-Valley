@@ -48,7 +48,7 @@ func part(n: String) -> MeshInstance3D:
 	return skeleton.find_child(n, true, false) as MeshInstance3D
 
 
-func _cloth(col: String, rough := 0.88, scale_ := 14.0, depth := 0.25) -> StandardMaterial3D:
+func _cloth(col: String, rough := 0.88, scale_ := 14.0, depth := 0.12) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = Color(col)
 	m.roughness = rough
@@ -58,7 +58,7 @@ func _cloth(col: String, rough := 0.88, scale_ := 14.0, depth := 0.25) -> Standa
 	m.uv1_scale = Vector3.ONE * scale_
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.rim_enabled = rough > 0.6
-	m.rim = 0.25
+	m.rim = 0.06
 	m.rim_tint = 0.8
 	return m
 
@@ -78,6 +78,8 @@ func apply_look(l: Dictionary) -> void:
 	var eye := ShaderMaterial.new()
 	eye.shader = preload("res://shaders/human_eye.gdshader")
 	eye.set_shader_parameter("iris", Color(look.eyes))
+	eye.set_shader_parameter("skin", Color(look.skin))
+	eye.set_shader_parameter("phase", randf())
 	part("Eyes").set_surface_override_material(0, eye)
 	_hair_mat.set_shader_parameter("root", Color(look.hair_color).darkened(0.35))
 	_hair_mat.set_shader_parameter("tip", Color(look.hair_color).lightened(0.10))
@@ -90,7 +92,12 @@ func apply_look(l: Dictionary) -> void:
 	for n: String in GROUPS.hair:
 		part(n).set_surface_override_material(0, _hair_mat)
 	part(look.top).set_surface_override_material(0, _cloth(look.top_color))
-	part(look.bottom).set_surface_override_material(0, _cloth(look.bottom_color))
+	var bottom := ShaderMaterial.new()
+	bottom.shader = preload("res://shaders/breeches.gdshader")
+	bottom.set_shader_parameter("color", Color(look.bottom_color))
+	bottom.set_shader_parameter("denim", 1.0 if look.bottom == "Jeans" else 0.0)
+	bottom.set_shader_parameter("under_jacket", 1.0 if look.top == "Jacket" else 0.0)
+	part(look.bottom).set_surface_override_material(0, bottom)
 	part(look.boots).set_surface_override_material(0, _cloth(look.boots_color, 0.32, 6.0, 0.15))
 	part("Forearms").visible = look.top == "Polo"
 	part("Vest").visible = look.vest != ""

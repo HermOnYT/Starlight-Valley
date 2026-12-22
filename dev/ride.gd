@@ -21,6 +21,7 @@ func _ready() -> void:
 		i += 1
 	var n := links.size(); var hum: bool = links[0][0] == null
 	var c := Vector3((n - 1) * (0.55 if hum else 1.65), 1.0 if hum else 1.25, 0); cam.position = c + Vector3(0, 0.4, 3.0 + n * (0.9 if hum else 2.4)); cam.look_at(c)
+	if a.size() > 2 and a[2] == "face": c.y = 1.58; cam.fov = 14; cam.position = c + Vector3(0.25, 0.0, 1.2 + n * 0.75); cam.look_at(c)
 	for k in 48:
 		for l in links:
 			if l[0]:

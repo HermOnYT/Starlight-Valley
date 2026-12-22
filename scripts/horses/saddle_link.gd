@@ -44,14 +44,15 @@ func update(delta: float) -> void:
 	var ik := rider.ik
 	ik.active = true
 	ik.foot_basis = hb
+	ik.knee_out = clampf((float(horse.info.markers.barrel) - 0.24) * 9.0, 0.5, 1.5)
 	ik.foot_l = horse.marker("stirrup_l", "chest")
 	ik.foot_r = horse.marker("stirrup_r", "chest")
 	var wither := horse.marker("withers", "chest")
-	var neck := horse.bone_xform("neck2") * (HorseVisual._v3(horse.info.markers.neck_mid))
-	var fwd := (neck - wither)
+	var neck: Vector3 = horse.bone_xform("neck2") * (HorseVisual._v3(horse.info.markers.neck_mid))
+	var fwd: Vector3 = neck - wither
 	fwd.y *= 0.35
 	fwd = fwd.normalized()
-	var base := wither + fwd * 0.10 * horse.info.scale + Vector3.UP * 0.17
+	var base: Vector3 = wither + fwd * 0.10 * horse.info.scale + Vector3.UP * 0.17
 	ik.hand_l = base + hb.x * 0.085
 	ik.hand_r = base - hb.x * 0.085
 	_draw_reins()
@@ -64,9 +65,9 @@ func _draw_reins() -> void:
 	_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES, _mat)
 	var side := horse.global_basis.x.normalized()
 	for s in [1.0, -1.0]:
-		var hand := rider.hand_pos("L" if s > 0 else "R")
+		var hand: Vector3 = rider.hand_pos("L" if s > 0 else "R")
 		var bit := horse.marker("bit_l" if s > 0 else "bit_r", "head")
-		var mid := hand.lerp(bit, 0.45) + side * s * 0.06 + Vector3.DOWN * 0.05
+		var mid: Vector3 = hand.lerp(bit, 0.45) + side * s * 0.06 + Vector3.DOWN * 0.05
 		_ribbon([hand, mid, bit], 12, side * s)
 		# the loop hanging between the hands and the withers
 		_ribbon([hand, hand.lerp(horse.marker("withers", "chest"), 0.6) + side * s * 0.10 + Vector3.DOWN * 0.16, horse.marker("withers", "chest") + side * s * 0.03 + Vector3.UP * 0.02], 8, side * s)

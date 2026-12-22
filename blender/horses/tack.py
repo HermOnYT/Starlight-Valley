@@ -152,7 +152,7 @@ def build(ctx):
             q, n = around(.135, r(th) * sg, .046); pts.append(q); nn.append(n)
         # hang free below the widest part of the barrel
         k = int(np.argmax([abs(q[0]) for q in pts])); pts, nn = pts[:k + 1], nn[:k + 1]
-        z_end = (0.905 + lift) * H; q = pts[-1].copy()
+        q = pts[-1].copy(); z_end = max((0.905 + lift) * H, float(seat[int(ns * .56), nq // 2][2]) - (.67 - .9 * max(0, abs(q[0]) - .31)))   # a rider's leg is only so long
         for z in np.linspace(q[2], z_end, 6)[1:]: pts.append(np.array([q[0] + sg * .004, q[1], z])); nn.append(np.array([sg, 0., 0.]))
         M.strap(pts, nn, .026 * H, .005 * H, 'tack_leather')
         c = pts[-1] - [0, 0, .070]; hh = .062

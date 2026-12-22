@@ -16,7 +16,7 @@ void fragment() {
 	c = mix(c, brow, b * (0.70 + 0.25 * sin(x * 5200.0 + z * 3000.0)));
 	// lash line around the lids
 	vec2 e = vec2((x - 0.0305) / 0.0172, (z - 1.6100) / 0.0108); float er = length(e);
-	c = mix(c, brow * 0.6, face * smoothstep(1.16, 1.02, er) * (0.25 + 0.65 * smoothstep(-0.1, 0.4, e.y)));
+	c = mix(c, brow * 0.6, face * smoothstep(1.16, 1.02, er) * 0.25 * smoothstep(-0.1, 0.4, e.y));
 	c = mix(c, c * vec3(0.90, 0.80, 0.78), face * smoothstep(1.9, 1.1, er) * 0.5);
 	// lips
 	float lx = x / 0.0235; float up = 1.5502 + 0.0072 * (1.0 - lx * lx) - 0.0018 * smoothstep(0.25, 0.0, lx); float lo = 1.5502 - 0.0092 * (1.0 - lx * lx);

@@ -7,6 +7,7 @@ var foot_r := Vector3.ZERO
 var hand_l := Vector3.ZERO
 var hand_r := Vector3.ZERO
 var hand_weight := 1.0
+var knee_out := 0.55
 var foot_basis := Basis.IDENTITY ## world orientation that keeps soles level with the horse
 
 
@@ -17,7 +18,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 	for s in ["L", "R"]:
 		var x := 1.0 if s == "L" else -1.0
 		var ft := inv * (foot_l if s == "L" else foot_r)
-		_two_bone(sk, "thigh" + s, "shin" + s, "foot" + s, ft + Vector3(0.0, 0.085, -0.07), (fwd * 1.0 + Vector3(x * 0.55, 0.1, 0)).normalized(), 1.0)
+		_two_bone(sk, "thigh" + s, "shin" + s, "foot" + s, ft + Vector3(0.0, 0.085, -0.07), (fwd * 1.0 + Vector3(x * knee_out, 0.1, 0)).normalized(), 1.0)
 		var b := sk.find_bone("foot" + s)
 		var g := sk.get_bone_global_pose(b)
 		var rest := sk.get_bone_global_rest(b).basis
