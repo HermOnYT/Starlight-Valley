@@ -8,6 +8,7 @@ var hand_l := Vector3.ZERO
 var hand_r := Vector3.ZERO
 var hand_weight := 1.0
 var knee_out := 0.55
+var fingers := {} ## solved finger positions in skeleton space
 var foot_basis := Basis.IDENTITY ## world orientation that keeps soles level with the horse
 
 
@@ -27,6 +28,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 		if hand_weight > 0.01:
 			var ht := inv * (hand_l if s == "L" else hand_r)
 			_two_bone(sk, "upperarm" + s, "forearm" + s, "hand" + s, ht, Vector3(x * 0.35, -1.0, -0.55).normalized(), hand_weight)
+		fingers[s] = sk.get_bone_global_pose(sk.find_bone("fingers" + s)).origin
 
 
 func _two_bone(sk: Skeleton3D, a: String, b: String, c: String, target: Vector3, pole: Vector3, w: float) -> void:

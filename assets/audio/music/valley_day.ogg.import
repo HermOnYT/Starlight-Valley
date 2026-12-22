@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/valley_day.ogg-ee8eb220d4657bfab79a93ef7201c7
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

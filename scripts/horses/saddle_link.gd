@@ -29,18 +29,15 @@ func _ready() -> void:
 	process_priority = 50
 
 
+func _process(delta: float) -> void:
+	if horse.skeleton and rider.ik.active:
+		update(delta)
+
+
 ## Call after the horse has moved; places the rider root so the pelvis rests in the saddle.
 func update(delta: float) -> void:
-	var b := horse.bone_xform("chest")
-	var up := b.basis.y.normalized()
-	var seat := horse.marker("seat", "chest")
-	# the rider keeps their own balance: only part of the trunk's pitch reaches the pelvis
+	rider.global_transform = seat_transform()
 	var hb := horse.global_transform.basis.orthonormalized()
-	var tb := b.basis.orthonormalized()
-	var basis_ := Basis(hb.get_rotation_quaternion().slerp(tb.get_rotation_quaternion(), 0.45))
-	basis_ = Basis(basis_.z, -lean * 0.10) * basis_
-	var h := HIP_HEIGHT * float(rider.look.height)
-	rider.global_transform = Transform3D(basis_.scaled(Vector3.ONE * float(rider.look.height)), seat + up * 0.075 - basis_.y * h)
 	var ik := rider.ik
 	ik.active = true
 	ik.foot_basis = hb
@@ -56,6 +53,20 @@ func update(delta: float) -> void:
 	ik.hand_l = base + hb.x * 0.085
 	ik.hand_r = base - hb.x * 0.085
 	_draw_reins()
+
+
+## Where the rider's root belongs so the pelvis rests in the saddle.
+func seat_transform() -> Transform3D:
+	var b := horse.bone_xform("chest")
+	var up := b.basis.y.normalized()
+	var seat := horse.marker("seat", "chest")
+	# the rider keeps their own balance: only part of the trunk's pitch reaches the pelvis
+	var hb := horse.global_transform.basis.orthonormalized()
+	var tb := b.basis.orthonormalized()
+	var basis_ := Basis(hb.get_rotation_quaternion().slerp(tb.get_rotation_quaternion(), 0.45))
+	basis_ = Basis(basis_.z, -lean * 0.10) * basis_
+	var h := HIP_HEIGHT * float(rider.look.height)
+	return Transform3D(basis_.scaled(Vector3.ONE * float(rider.look.height)), seat + up * 0.075 - basis_.y * h)
 
 
 func _draw_reins() -> void:

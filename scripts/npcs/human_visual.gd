@@ -204,4 +204,4 @@ func stop_act() -> void:
 
 func hand_pos(side: String) -> Vector3:
 	var b := skeleton.find_bone("fingers" + side)
-	return skeleton.global_transform * skeleton.get_bone_global_pose(b).origin
+	return skeleton.global_transform * (ik.fingers[side] if ik.active and ik.fingers.has(side) else skeleton.get_bone_global_pose(b).origin)

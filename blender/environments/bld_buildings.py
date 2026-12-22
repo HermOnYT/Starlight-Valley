@@ -89,7 +89,7 @@ def tack_shop(b):
         x0 = -4.05 + aw * i; m = 'sv_fabric_canvas__7f93ab' if i % 2 else 'sv_fabric_canvas__fff6e0'; b.grid(lambda u, v: (x0 + aw * u, f - .05 - 1.35 * v, 2.86 - .55 * v - .05 * S_(math.pi * v)), 1, 5, m, (aw, 1.46), flip=True, two=True); b.grid(lambda u, v: (x0 + aw * u, f - 1.40, 2.31 - v * (.10 + .09 * S_(math.pi * u))), 5, 1, m, (aw, .2), flip=True, two=True)
     for x in (-4.0, 4.0): b.cyl((x, f - .02, 2.0), (x, f - 1.38, 2.30), .018, IRON, 6)
     # hanging sign: horseshoe-and-star silhouette
-    b.sweep([(3.2, f - .05, 4.35), (3.2, f - .75, 4.40), (3.2, f - 1.35, 4.35)], .05, .05, IRON, up=(1, 0, 0)); b.sweep([(3.2, f - .05, 3.75), (3.2, f - .45, 3.9), (3.2, f - .75, 4.38)], .03, .035, IRON, up=(1, 0, 0)); [b.cyl((3.2, f - y, 4.18), (3.2, f - y, 4.36), .010, IRON, 5) for y in (.62, 1.18)]
+    b.sweep([(3.2, f - .05, 4.35), (3.2, f - .75, 4.40), (3.2, f - 1.35, 4.35)], .05, .05, IRON, up=(1, 0, 0)); b.sweep([(3.2, f - .05, 3.75), (3.2, f - .45, 3.9), (3.2, f - .75, 4.38)], .03, .035, IRON, up=(1, 0, 0)); [b.cyl((3.2, f - y, 4.06), (3.2, f - y, 4.36), .010, IRON, 5) for y in (.62, 1.18)]
     b.prism([(f - .9 + r_ * C_(a), 3.78 + r_ * S_(a)) for a, r_ in [(TAU * k / 20, .44) for k in range(20)]], .06, WHITE, 'yz', at=3.2, bev=.012)
     hs = [(3.2, f - .9 + (.30) * C_(a) * (1 if S_(a) > -.3 else .86), 3.78 + .31 * S_(a)) for a in np.linspace(-math.pi * .36, math.pi * 1.36, 15)]
     for dx, nn in ((.034, 'x+'), (-.034, 'x-')): b.sweep([(p[0] + dx, p[1], p[2]) for p in hs], .075, .016, BRASS, up=(1, 0, 0), bev=.004); b.star((3.2 + dx, f - .9, 3.80), .15, BRASS, nn, t=.018)
@@ -149,7 +149,7 @@ def barn_hay(b):
     for y in (-Y + .08, -1.9, 1.9, Y - .16): frame_bay(b, X - .17, E, R, y, tie=4.02, king=abs(y) < 5, brace=.8)
     for s in (-1, 1): [b.box((s * X * f, 0, R - (R - E) * f - .22), (.13, 2 * Y - .2, .17), BEAM, .014, 'y') for f in (.5,)]; b.cbox((s * X, 0, 2), (.3, 2 * Y + .2, 5)); [b.box((s * (X + .09), y, 2.4), (.10, .16, 3.4), BEAM, .014, 'z') for y in (-Y + .05, -1.9, 1.9, Y - .05)]
     b.gable_roof(X + .07, E, R, -Y - .75, Y + .5, over=.55, t=.15, tails=.9); b.star((0, -Y - .09, 6.72), .24, BRASS, t=.04); b.cbox((0, Y, 2.5), (2 * X, .3, 6)); b.cbox((0, -Y, 5.2), (2 * X, .2, 2.2)); b.box((0, 0, -.18), (2 * X - .1, 2 * Y - .1, .40), 'sv_cobble', 0, 'y'); b.cbox((0, 0, -.18), (2 * X, 2 * Y, .40))
-    b.q = .5; r = b.r
+    b.q = .4; r = b.r
     for ix in range(4):      # stacked bales, stepped down to the front
         for iy in range(5):
             for iz in range(max(1, 6 - iy - (ix % 2) - (2 if ix == 3 else 0))):
@@ -266,7 +266,7 @@ def watermill(b):
     # launder feeding the top of the wheel from the back
     zc = 4.42
     for s in (-1, 1): b.box((X + 1.05 + s * .42, 3.9, zc + .18), (.06, 7.0, .42), BEAM, .012, 'y')
-    b.box((X + 1.05, 3.9, zc), (.9, 7.0, .06), BEAM_D, .012, 'y'); b.quad([(X + .66, .42, zc + .26), (X + 1.44, .42, zc + .26), (X + 1.44, 7.4, zc + .26), (X + .66, 7.4, zc + .26)], 'plain_4c6a70_r8_m0')
+    b.box((X + 1.05, 7.38, zc + .18), (.9, .06, .42), BEAM, .012, 'x'); b.box((X + 1.05, 3.9, zc), (.9, 7.0, .06), BEAM_D, .012, 'y'); b.quad([(X + .66, .42, zc + .26), (X + 1.44, .42, zc + .26), (X + 1.44, 7.4, zc + .26), (X + .66, 7.4, zc + .26)], 'plain_4c6a70_r8_m0')
     for y in (3.6, 5.4, 7.1): [b.beam((X + 1.05 + s * .75, y, -.8), (X + 1.05 + s * .40, y, zc - .02), .14, .14, BEAM, .018) for s in (-1, 1)]; b.box((X + 1.05, y, zc - .10), (1.2, .14, .16), BEAM, .016, 'x'); b.beam((X + .45, y, .5), (X + 1.62, y, 3.3), .09, .09, BEAM_L, .012, up=(0, 1, 0)); b.cbox((X + 1.05, y, 2), (1.3, .16, 5))
     b.push((-2.7, -Y - .75, 0)); barrel(b); b.pop()
     for x, y, a in ((-1.95, .55, .2), (-1.45, .62, -.3), (-1.85, 1.0, .7)):       # flour sacks
@@ -279,28 +279,30 @@ def ruin_tower(b):
     from mathutils import noise
     ro, ri = 3.3, 2.6; n = 56; gap = math.radians(15); a0 = -math.pi / 2 + gap; a1 = 1.5 * math.pi - gap; A = np.linspace(a0, a1, n + 1); r = b.r
     top = lambda a: max(1.7, 5.4 + 3.4 * C_(a - 2.0) + 1.3 * noise.noise(Vector((a * 1.7, 3.1, 0))) + .7 * noise.noise(Vector((a * 5, 7, 0)))); T = [round(top(a) / .28) * .28 for a in A]; Z = [-.8, 0] + [.7 * i for i in range(1, 16)]
-    wins = [(12, 15, 2.8, 4.2), (30, 33, 4.9, 6.3), (41, 44, 2.8, 4.2)]
+    wins = [(12, 15, 2.8, 4.2), (30, 33, 3.5, 4.9), (41, 44, 2.8, 4.2)]; wins = [w for w in wins if min(T[w[0]:w[1]]) > w[3] + .5]
     for rr, sg in ((ro, 1), (ri, -1)):
         vs, fs, uv = [], [], []
         for i in range(n):
             for j in range(len(Z) - 1):
-                za, zb, ta, tb = Z[j], Z[j + 1], T[i], T[i + 1]
+                za, zb, ta, tb = Z[j], Z[j + 1], T[i], T[i]
                 if za >= max(ta, tb) - .01 or any(w[0] <= i < w[1] and w[2] - .05 < (za + zb) / 2 < w[3] for w in wins): continue
                 wob = lambda a, z: rr * (1 - .012 * max(z, 0)) + .05 * noise.noise(Vector((a * 4, z * 1.1, rr))); q = [(A[i], za), (A[i + 1], min(za, tb)), (A[i + 1], min(zb, tb)), (A[i], min(zb, ta))]; k = len(vs); vs += [(wob(a, z) * C_(a), wob(a, z) * S_(a), z) for a, z in q]; f = [k, k + 1, k + 2, k + 3]; uu = [(a * rr / 2, z / 2) for a, z in q]
                 if sg < 0: f = f[::-1]; uu = uu[::-1]
                 fs.append(f); uv += uu
         b.poly(vs, fs, STONE, uvs=uv)       # flat facets of ~35 cm: reads as rough masonry
     P = lambda a, q, z: (q * (1 - .012 * max(z, 0)) * C_(a), q * (1 - .012 * max(z, 0)) * S_(a), z)
-    for i in range(n): b.quad([P(A[i], ri - .02, T[i]), P(A[i], ro + .02, T[i]), P(A[i + 1], ro + .02, T[i + 1]), P(A[i + 1], ri - .02, T[i + 1])], MOSS)
-    for a, s in ((a0, -1), (a1, 1)): b.quad([P(a, ri, -.8), P(a, ro, -.8), P(a, ro, T[0 if s < 0 else -1]), P(a, ri, T[0 if s < 0 else -1])][::-s], STONE)
+    for i in range(n): b.quad([P(A[i], ri - .02, T[i]), P(A[i], ro + .02, T[i]), P(A[i + 1], ro + .02, T[i]), P(A[i + 1], ri - .02, T[i])], MOSS)
+    for i in range(n - 1):       # risers between the broken steps
+        if abs(T[i] - T[i + 1]) > .01: lo, hi = sorted((T[i], T[i + 1])); b.quad([P(A[i + 1], ri, lo), P(A[i + 1], ro, lo), P(A[i + 1], ro, hi), P(A[i + 1], ri, hi)][::1 if T[i] < T[i + 1] else -1], STONE)
+    for a, s in ((a0, -1), (a1, 1)): b.quad([P(a, ri, -.8), P(a, ro, -.8), P(a, ro, T[0 if s < 0 else n - 1]), P(a, ri, T[0 if s < 0 else n - 1])][::-s], STONE)
     for w0, w1, z0, z1 in wins:
-        z0, z1 = 2.8 if z0 < 4 else 4.9, 4.2 if z0 < 4 else 6.3; p, q = A[w0], A[w1]
+        p, q = A[w0], A[w1]
         for f in ([P(p, ro, z0), P(p, ri, z0), P(p, ri, z1), P(p, ro, z1)], [P(q, ri, z0), P(q, ro, z0), P(q, ro, z1), P(q, ri, z1)], [P(p, ro, z0), P(q, ro, z0), P(q, ri, z0), P(p, ri, z0)], [P(p, ri, z1), P(q, ri, z1), P(q, ro, z1), P(p, ro, z1)]): b.quad(f, STONE)
         m = (p + q) / 2; b.push(P(m, (ro + ri) / 2, z0 - .02), rz=m + math.pi / 2); b.box((0, 0, 0), (1.25, .95, .14), CAP, .03, 'x'); b.box((0, 0, z1 - z0 + .10), (1.45, .92, .24), CAP, .035, 'x'); b.pop()
     for k in range(12): t = k / 11; a = math.pi * t; b.push((1.12 * C_(a), -(ro + ri) / 2 - .02, 1.75 + .95 * S_(a)), ry=-(a - math.pi / 2)); b.box((0, 0, 0), (.27, .92, .42), CAP, .03, 'z'); b.pop()        # surviving entrance arch
     for s in (-1, 1): [b.box((s * 1.12, -(ro + ri) / 2 - .02, -.2 + .36 * i), (.44 - .05 * (i % 2), .92, .34), CAP, .03, 'x') for i in range(6)]; b.cbox((s * 1.05, -2.95, .8), (.45, .9, 2.4))
     for i in range(0, n, 1):       # broken crown stones
-        if r.random() < .75: b.rock(P(A[i], (ro + ri) / 2 + r.uniform(-.12, .12), T[i] + .08), (r.uniform(.3, .55), r.uniform(.35, .6), r.uniform(.2, .36)), r.choice([MOSS, 'sv_rock_mossy__f2e6d2']), 1, .12, rz=A[i])
+        if r.random() < .75: b.rock(P((A[i] + A[i + 1]) / 2, (ro + ri) / 2 + r.uniform(-.12, .12), T[i] + .08), (r.uniform(.3, .55), r.uniform(.35, .6), r.uniform(.2, .36)), r.choice([MOSS, 'sv_rock_mossy__f2e6d2']), 1, .12, rz=A[i])
     for i in range(20): a = r.uniform(-1.6, 1.0) if i < 14 else r.uniform(0, 6.3); q = r.uniform(3.6, 5.4) if i < 15 else r.uniform(0, 2.0); s = r.uniform(.3, .75); b.rock((q * C_(a), q * S_(a), s * .22), (s, s * .8, s * .65), r.choice([MOSS, 'sv_rock_mossy__f2e6d2']), 2, .14, rz=r.uniform(0, 6))
     for i in range(10): a = 2.3 + i * .24; b.push((ri * .88 * C_(a), ri * .88 * S_(a), .16 + .30 * i), rz=a); b.box((0, 0, 0), (.85, .60, .20), CAP, .03, 'x'); b.cbox((0, 0, 0), (.85, .62, .2)); b.pop()     # stair stubs
     b.lathe([(ri + .1, .02), (0, .06)], 'sv_cobble', seg=24, smooth=80)

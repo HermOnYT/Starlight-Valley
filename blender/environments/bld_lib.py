@@ -110,7 +110,7 @@ class B:
     def box(s, c, d, m, bev=.012, grain=None, rz=0, rx=0, ry=0, faces='xXyYzZ', off=None):
         """chamfered box, centre c, size d; chamfer shares the main-face normals (weighted-normal look). bev 0 = plain"""
         d = np.asarray(d, float); h = d / 2; ax = int(np.argmax(d)) if grain is None else 'xyz'.index(grain); G = np.eye(3)[ax]
-        b = min(bev, *(h * .45)); b = 0 if s.q < 1 and bev < .0115 else b; o = off if off is not None else (s.r.random(), s.r.random())
+        b = min(bev, *(h * .45)); b = 0 if s.q < 1 and bev < .0121 else b; o = off if off is not None else (s.r.random(), s.r.random())
         if rz or rx or ry: s.push(c, rz, rx, ry); c = (0, 0, 0)
         c = np.asarray(c, float); vs, fs, uv, nr = [], [], [], []; idx = {}
         fl = {(0, -1): 'x', (0, 1): 'X', (1, -1): 'y', (1, 1): 'Y', (2, -1): 'z', (2, 1): 'Z'}
@@ -238,7 +238,7 @@ class B:
             if normal[0] == 'x': s.M[-1] = s.M[-1] @ Matrix.Rotation(math.pi / 2, 4, 'X')
             P = [];
             for k in range(16): a = rot + TAU * k / 16 + math.pi / 2; q = r * (1 if k % 4 == 0 else .68 if k % 4 == 2 else .30); P.append((q * math.cos(a), q * math.sin(a), 0))
-            v = P + [(0, 0, t)] + [(p[0], p[1], -.01) for p in P]; f = [[k, (k + 1) % 16, 16] for k in range(16)] + [[17 + k, 17 + (k + 1) % 16, (k + 1) % 16, k] for k in range(16)]
+            v = P + [(0, 0, t)] + [(p[0], p[1], -.01) for p in P]; f = [[k, (k + 1) % 16, 16] for k in range(16)] + ([] if s.q < 1 and r < .2 else [[17 + k, 17 + (k + 1) % 16, (k + 1) % 16, k] for k in range(16)])
             s.poly(v, f, m)
     def grid(s, fn, nu, nv, m, uvm=None, two=False, smooth=60, flip=False):
         """surface fn(u, v) in 0..1; uvm = (metres u, metres v)"""
@@ -382,7 +382,7 @@ class B:
                 y = y0 + .02
                 while y < y1 - .05:
                     w = min(s.r.uniform(.18, .32), y1 - y); a = s.r.uniform(-.012, .03); L_ = .30; c = np.mean([P(y + w / 2, ln - L_ / 2 + .055 + a, t + .016)], 0)
-                    s.M.append(s.M[-1] @ Matrix(((sg * math.cos(an), 0, ny[0] * sg, c[0]), (0, sg * 1.0, 0, c[1]), (-math.sin(an), 0, ny[2], c[2]), (0, 0, 0, 1)))) ; s.box((0, 0, 0), (L_, w - .008, .016), SLATE, 0, faces='XyYZz', grain='x'); s.pop(); y += w
+                    s.M.append(s.M[-1] @ Matrix(((sg * math.cos(an), 0, ny[0] * sg, c[0]), (0, sg * 1.0, 0, c[1]), (-math.sin(an), 0, ny[2], c[2]), (0, 0, 0, 1)))) ; s.box((0, 0, 0), (L_, w - .008, .016), SLATE, 0, faces='XyYZ', grain='x'); s.pop(); y += w
             if tails:
                 n = max(2, round((y1 - y0) / tails))
                 for i in range(n):
@@ -398,7 +398,7 @@ class B:
         z = z0; i = 0
         while z < z1 - .1:
             h = min(s.r.uniform(.24, .34), z1 - z); a, b = (w, w * .6) if i % 2 else (w * .6, w); a *= s.r.uniform(.9, 1.08); b *= s.r.uniform(.9, 1.08)
-            s.box((x + sx * (out - a / 2), y + sy * (out - b / 2), z + h / 2), (a, b, h - .012), m, .018, 'z'); z += h; i += 1
+            s.box((x + sx * (out - a / 2), y + sy * (out - b / 2), z + h / 2), (a, b, h - .012), m, .018, 'z', faces='zZ' + ('X' if sx > 0 else 'x') + ('Y' if sy > 0 else 'y')); z += h; i += 1
     # ---- collision
     def cbox(s, c, d, rz=0, rx=0, ry=0):
         M = s.M[-1] @ Matrix.Translation(c) @ Matrix.Rotation(rz, 4, 'Z') @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Rotation(rx, 4, 'X'); h = np.asarray(d) / 2

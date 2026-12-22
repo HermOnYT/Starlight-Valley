@@ -7,6 +7,7 @@ var look_target := Vector3.INF
 var _bend := 0.0
 var _yaw := 0.0
 var _pitch := 0.0
+var head_pose := Transform3D.IDENTITY ## after bending; modifiers are rolled back once the frame is skinned
 var _bones: PackedInt32Array
 
 
@@ -25,6 +26,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	_yaw = lerpf(_yaw, want_yaw, 1.0 - exp(-2.6 * delta))
 	_pitch = lerpf(_pitch, want_pitch, 1.0 - exp(-2.6 * delta))
 	if absf(_bend) + absf(_yaw) + absf(_pitch) < 0.002:
+		head_pose = sk.get_bone_global_pose(_bones[4])
 		return
 	for i in _bones.size():
 		var g := sk.get_bone_global_pose(_bones[i])
@@ -32,3 +34,4 @@ func _process_modification_with_delta(delta: float) -> void:
 		var r := Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, -_pitch * 0.16)
 		g.basis = r * g.basis
 		sk.set_bone_global_pose(_bones[i], g)
+	head_pose = sk.get_bone_global_pose(_bones[4])

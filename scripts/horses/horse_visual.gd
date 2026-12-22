@@ -277,7 +277,8 @@ static func _v3(a: Array) -> Vector3:
 ## World transform carrying rest-space point `marker` rigidly with `bone`.
 func marker(name_: String, bone: String) -> Vector3:
 	var b := skeleton.find_bone(bone)
-	return skeleton.global_transform * (skeleton.get_bone_global_pose(b) * (skeleton.get_bone_global_rest(b).affine_inverse() * _v3(info.markers[name_])))
+	var pose_ := modifier.head_pose if bone == "head" and modifier.head_pose != Transform3D.IDENTITY else skeleton.get_bone_global_pose(b)
+	return skeleton.global_transform * (pose_ * (skeleton.get_bone_global_rest(b).affine_inverse() * _v3(info.markers[name_])))
 
 
 func bone_xform(bone: String) -> Transform3D:

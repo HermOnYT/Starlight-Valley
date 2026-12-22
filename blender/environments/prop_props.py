@@ -60,7 +60,7 @@ def hay_bale(b, col=True):
         b.box((0, 0, 0), (L, W, H), HAY, .045, 'z')
         for x in (-.24, .24):
             for sg in (1,): b.sweep([(x, -W / 2 - .003, -H / 2 + .02), (x, -W / 2 - .003, H / 2 - .02), (x, -W / 2 + .03, H / 2 + .003), (x, W / 2 - .03, H / 2 + .003), (x, W / 2 + .003, H / 2 - .02), (x, W / 2 + .003, -H / 2 + .02), (x, W / 2 - .03, -H / 2 - .002), (x, -W / 2 + .03, -H / 2 - .002)], .012, .010, 'plain_c0563a_r80_m0', up=(1, 0, 0), closed=True, bev=.003)
-        for _ in range(round(110 * b.q ** 2)):       # loose stalks breaking the silhouette
+        for _ in range(round(110 * b.q ** 3)):       # loose stalks breaking the silhouette
             f = r.choice([(0, 0, 1), (0, 0, 1), (0, -1, 0), (0, 1, 0), (1, 0, 0), (-1, 0, 0)]); n = V(*f); t = V(r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1)); t = unit(t - n * (t @ n)); p = V(r.uniform(-1, 1) * L / 2, r.uniform(-1, 1) * W / 2, r.uniform(-1, 1) * H / 2) * .97
             for i in range(3):
                 if f[i]: p[i] = f[i] * (L, W, H)[i] / 2
@@ -82,7 +82,7 @@ def barrel(b, col=True, lid=True, m=BEAM):
         for rr, z in pr: v += [((rr + dr) * C_(a0), (rr + dr) * S_(a0), z), ((rr + dr + .006) * C_(am), (rr + dr + .006) * S_(am), z), ((rr + dr) * C_(a1), (rr + dr) * S_(a1), z)]
         b.poly(v, [[j * 3 + i, j * 3 + i + 1, j * 3 + i + 4, j * 3 + i + 3] for j in range(6) for i in range(2)], b.r.choice([m, m, BEAM_L, BEAM_D]), smooth=40)
     b.lathe([(.236, .001), (.27, .16), (.29, .36), (.295, .45), (.29, .54), (.27, .74), (.236, .899)], DARK, seg=16)
-    for z, r in ((.04, .252), (.20, .284), (.70, .284), (.86, .252)): b.lathe([(r, z - .022), (r + .009, z - .02), (r + .009, z + .02), (r, z + .022)], IRON, seg=20)
+    for z, r in ((.04, .252), (.20, .284), (.70, .284), (.86, .252)): b.lathe([(r, z - .022), (r + .013, z - .02), (r + .013, z + .02), (r, z + .022)], IRON, seg=round(2 * n / b.q))       # hoop vertices line up with stave edges and crowns
     if lid:
         b.lathe([(.243, .885), (.243, .9), (.218, .9), (.218, .872), (0, .872)], m, seg=16)
         for i in range(5): y = -.176 + .088 * i; b.box((0, y, .875), (2 * math.sqrt(max(.214 ** 2 - max(abs(y - .04), abs(y + .04)) ** 2, .002)), .084, .02), BEAM_L, .004, 'x')

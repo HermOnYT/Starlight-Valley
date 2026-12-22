@@ -287,8 +287,8 @@ def flagstone():
     save('flagstone', c, h, .80 - .05 * ss(0, .08, e) + .06 * np.clip(-md, -1, 1) + .08 * (1 - st), gain=1.3)
 
 def straw():
-    r = np.random.default_rng(10); h = np.zeros((N, N)); c = np.ones((N, N, 3)) * [.30, .215, .10]; id_ = np.zeros((N, N))
-    pal = np.array([[.85, .70, .40], [.79, .62, .33], [.90, .77, .50], [.72, .55, .28], [.82, .69, .43], [.66, .52, .27], [.76, .67, .38]])
+    r = np.random.default_rng(10); h = np.zeros((N, N)); c = np.ones((N, N, 3)) * [.44, .325, .165]; id_ = np.zeros((N, N))
+    pal = np.array([[.88, .71, .41], [.83, .645, .35], [.93, .79, .52], [.77, .575, .30], [.86, .71, .44], [.71, .54, .28], [.81, .69, .40]])
     n = 10500
     for k in range(n):
         t = k / n; L = r.uniform(26, 105); W = r.uniform(1.6, 3.3); a = r.uniform(0, np.pi); cx, cy = r.uniform(0, N, 2); bend = r.normal(0, .0022)
@@ -297,10 +297,10 @@ def straw():
         sel &= np.abs(w) < 1; u, w = u[sel], w[sel]; yi, xi = (ii[sel] + int(cy)) % N, (jj[sel] + int(cx)) % N
         lvl = .012 * t + r.uniform(0, .004) + u * r.normal(0, .00006); prof = np.sqrt(1 - w * w)
         z = lvl + prof * W * PX * .7; m = z > h[yi, xi] - .0012; yi, xi = yi[m], xi[m]
-        col = pal[r.integers(7)] * r.uniform(.86, 1.08) * (.50 + .50 * t ** .7)
+        col = pal[r.integers(7)] * r.uniform(.86, 1.08) * (.62 + .38 * t ** .7)
         sh = (.62 + .38 * prof[m]) * (1 + .10 * np.sin(u[m] * .22 + k)) * (1 - .12 * (np.abs(w[m]) < .16))
         c[yi, xi] = col * sh[:, None]; h[yi, xi] = z[m]
-    big = spec(101, 1, 6, 1.3); occ = np.clip((blur(h, 7) - h) / .004, 0, 1); c = mix(c, c * [.62, .56, .48], occ * .75) * (1 + .05 * big)[..., None]
+    big = spec(101, 1, 6, 1.3); occ = np.clip((blur(h, 7) - h) / .004, 0, 1); c = mix(c, c * [.70, .62, .52], occ * .7) * (1 + .05 * big)[..., None]
     save('straw', np.clip(c, 0, 1), h + .002 * big, .86, gain=.8, aok=.55)
 
 # ---------------------------------------------------------------- metal, cloth

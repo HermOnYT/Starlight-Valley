@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/meadow_day.ogg-9f0d9c3c252fd8912690322fd6f319
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
