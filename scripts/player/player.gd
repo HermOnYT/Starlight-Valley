@@ -282,14 +282,19 @@ func whistle() -> void:
 		return
 	if d > reach or horse.mode == Horse.Mode.STALL:
 		# too far to hear: the stable hands bring the horse along the nearest path
-		var a := cam.yaw + 0.9
-		var p := global_position + Vector3(sin(a), 0, cos(a)) * 14.0
-		if Water.depth(p.x, p.z) > 0.8:
-			p = global_position + Vector3(2, 0, 2)
-		horse.global_position = World.at(p.x, p.z)
-		horse.reset_physics_interpolation()
+		fetch_horse(14.0)
 	horse.call_to(self)
 	Game.toast.emit("%s is on the way" % horse.data.name, "horse")
+
+
+## Puts the horse just out of view behind the camera.
+func fetch_horse(dist: float) -> void:
+	var a := cam.yaw + 0.5
+	var p := global_position + Vector3(sin(a), 0, cos(a)) * dist
+	if Water.depth(p.x, p.z) > 0.8:
+		p = global_position + Vector3(2, 0, 2)
+	horse.global_position = World.at(p.x, p.z)
+	horse.rotation.y = a + PI
 
 
 func trick(i: int) -> void:

@@ -133,6 +133,8 @@ func t_ride(_a: String) -> void:
 		await snap("mount_%d" % i)
 	await wait(1.2)
 	check("mounted", p.riding)
+	if _a == "quick":
+		return
 	await put(-60, 300, 85)
 	await snap("ride_idle")
 	for g in 4:
@@ -335,6 +337,96 @@ func t_save(_a: String) -> void:
 	check("horses kept", Game.s.horses.size() == n and Main.me.owned.size() == n)
 	check("position kept", pos.distance_to(Main.player.global_position) < 1.5)
 	await snap("loaded")
+
+
+func click(text: String) -> bool:
+	for b: Button in Main.ui.root.find_children("*", "Button", true, false):
+		if b.text == text and b.is_visible_in_tree() and not b.disabled:
+			b.pressed.emit()
+			return true
+	return false
+
+
+func t_life(_a: String) -> void:
+	await ensure_game()
+	var me := Main.me
+	var p := Main.player
+	Game.s.coins = 5000
+	Game.s.level = 5
+	Main.ui.open("shop")
+	await wait(0.3)
+	check("switch to tack tab", click("Tack"))
+	await wait(0.5)
+	await snap("life_tack")
+	check("buy tack", click("Buy"))
+	await wait(0.3)
+	check("clothing tab", click("Clothing"))
+	await wait(0.5)
+	await snap("life_wear")
+	check("buy clothes", click("Buy"))
+	check("coins spent, %d left" % Game.s.coins, Game.s.coins < 5000)
+	Main.ui.close_all()
+	Main.ui.open("horses")
+	await wait(0.6)
+	check("choose a horse", click("Take home"))
+	await wait(0.4)
+	await snap("life_confirm")
+	check("confirm", click("Yes") or click("Confirm"))
+	await wait(0.6)
+	await snap("life_naming")
+	check("name it", click("That's the one"))
+	await wait(0.5)
+	check("two horses", Game.s.horses.size() == 2 and me.owned.size() == 2)
+	var first := p.horse
+	me.switch_horse(1)
+	await wait(0.5)
+	check("switched", p.horse != first and first.mode == Horse.Mode.STALL)
+	await snap("life_switched")
+	# befriend
+	var w: Dictionary = me.wild["wild_arabian"]
+	for i in 3:
+		await wait(0.3)
+		p.global_position = (w.node as Horse).global_position + Vector3(1.5, 0.3, 1.5)
+		me._befriend("wild_arabian")
+		await wait(1.6)
+		if i == 0:
+			await snap("life_befriend")
+		await wait(2.0)
+	await wait(0.6)
+	click("That's the one")
+	await wait(0.4)
+	check("three horses", Game.s.horses.size() == 3)
+	# travel and whistle
+	var l := World.location("estate")
+	await me.travel(World.at(l.x + 10, l.z + 45))
+	check("travelled", p.global_position.distance_to(World.at(l.x + 10, l.z + 45)) < 4.0)
+	p.horse.global_position = World.at(l.x + 50, l.z + 70)
+	p.whistle()
+	await wait(9.0)
+	check("horse came when called, %.1f m" % p.horse.global_position.distance_to(p.global_position), p.horse.global_position.distance_to(p.global_position) < 6.0)
+	await snap("life_called")
+	var sh: Array = World.data.shrines[2]
+	await put(sh[0] + 1.6, sh[1] + 1.6, 225)
+	await tap("interact")
+	check("shrine found", Game.s.shrines.size() == 1)
+	Game.horse().points = 1
+	Main.ui.open("horse")
+	await wait(0.6)
+	click("+")
+	check("training point spent", Game.horse().points == 0 and Game.horse().trained.speed > 0.0)
+	await wait(0.5)
+	await snap("life_horse")
+	Main.ui.close_all()
+
+
+func t_whistle(_a: String) -> void:
+	await ensure_game()
+	Main.player.global_position = World.at(10, 208, 0.1)
+	Main.player.horse.global_position = World.at(60, 215)
+	Main.player.whistle()
+	await wait(12.0)
+	var d := Main.player.horse.global_position.distance_to(Main.player.global_position)
+	check("horse comes past the arena rails, %.1f m" % d, d < 6.0)
 
 
 func t_quests(_a: String) -> void:

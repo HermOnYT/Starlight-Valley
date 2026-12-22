@@ -104,6 +104,8 @@ func apply() -> void:
 	_mat.set_shader_parameter("night", night)
 	_mat.set_shader_parameter("t", hour * 60.0 / 4.0)
 	env.ambient_light_energy = float(mix_.call(5)) * 1.45
+	env.ambient_light_color = (mix_.call(3) as Color).lerp(horizon, 0.35)
+	env.ambient_light_sky_contribution = lerpf(1.0, 0.25, smoothstep(0.10, -0.10, h))
 	env.fog_light_color = horizon.lerp(region_tint, 0.18 * (1.0 - night))
 	env.fog_light_energy = lerpf(0.9, 0.55, night)
 	env.fog_density = float(mix_.call(6)) * 0.001 * region_fog

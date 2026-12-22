@@ -52,6 +52,7 @@ var _act_left := 0.0
 var _surface := "grass"
 var _far := false
 var _stuck := 0.0
+var _come_dist := 14.0
 
 
 static func create(p_data: Dictionary, owned := false) -> Horse:
@@ -376,6 +377,10 @@ func _follow(_delta: float) -> void:
 		mode = Mode.IDLE
 		return
 	visual.set_pose("idle", 0.4)
+	if _stuck > 1.2 and follow is Player: # a fence is in the way: come in from closer by
+		_stuck = 0.0
+		_come_dist = maxf(3.0, _come_dist * 0.5)
+		(follow as Player).fetch_horse(_come_dist)
 	var d := Vector2(follow.global_position.x - global_position.x, follow.global_position.z - global_position.z).length()
 	if d < 2.6:
 		gait = 0
@@ -423,6 +428,7 @@ func _steer_to(target: Vector3, g: int) -> void:
 
 func call_to(n: Node3D) -> void:
 	follow = n
+	_come_dist = 14.0
 	visual.set_pose("idle", 0.4)
 	mode = Mode.FOLLOW
 

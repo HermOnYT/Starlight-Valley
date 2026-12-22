@@ -45,9 +45,10 @@ void fragment() {
 	vec3 c = alb.rgb / sum; nm /= sum; orm /= sum; vec3 mt = meadow_tint(p); float green = clamp(w[0] + w[1] * 0.8, 0.0, 1.0);
 	c *= mix(vec3(mix(0.88, 1.1, vnoise(p / 11.0))), mt, green);
 	c = mix(c, c * vec3(0.52, 0.66, 0.40), green * B.a); // shaded soil between the blades
+	c *= mix(vec3(1.0), vec3(0.74, 0.90, 0.56), green * B.a * smoothstep(14.0, 60.0, dist)); // stand in for blades beyond the grass ring
 	float wet = smoothstep(0.55, 1.0, info.a) * (1.0 - rock * 0.4) + smoothstep(1.1, 0.3, wpos.y); wet = clamp(wet, 0.0, 1.0);
 	c *= mix(1.0, 0.58, wet * 0.8); // damp banks and shoreline
 	vec3 Nd = normalize(N + (vec3(nm.x, 0.0, -nm.y)) * mix(1.1, 0.45, smoothstep(10.0, 120.0, dist)));
-	ALBEDO = c; NORMAL = normalize((VIEW_MATRIX * vec4(Nd, 0.0)).xyz); ROUGHNESS = mix(clamp(orm.y, 0.55, 1.0), 0.35, wet * 0.7); SPECULAR = 0.3;
+	ALBEDO = c; NORMAL = normalize((VIEW_MATRIX * vec4(Nd, 0.0)).xyz); ROUGHNESS = mix(clamp(orm.y, 0.55, 1.0), 0.35, wet * 0.7); SPECULAR = mix(0.3, 0.05, green);
 	AO = orm.x * mix(1.0, 0.72, w[2]); AO_LIGHT_AFFECT = 0.25;
 }

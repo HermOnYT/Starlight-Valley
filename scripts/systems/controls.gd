@@ -3,7 +3,7 @@ class_name Controls
 
 const KEYS := {
 	forward = [KEY_W, KEY_UP], back = [KEY_S, KEY_DOWN], left = [KEY_A, KEY_LEFT], right = [KEY_D, KEY_RIGHT], jump = [KEY_SPACE], sprint = [KEY_SHIFT], interact = [KEY_E], care = [KEY_F], whistle = [KEY_Q],
-	map = [KEY_M], journal = [KEY_J], inventory = [KEY_I], horse_menu = [KEY_H], stable_menu = [KEY_K], pause = [KEY_ESCAPE], trick_1 = [KEY_1], trick_2 = [KEY_2], trick_3 = [KEY_3], trick_4 = [KEY_4], photo = [KEY_F2],
+	map = [KEY_M], journal = [KEY_J], inventory = [KEY_I], horse_menu = [KEY_H], stable_menu = [KEY_K], pause = [KEY_ESCAPE], trick_1 = [KEY_1], trick_2 = [KEY_2], trick_3 = [KEY_3], trick_4 = [KEY_4],
 }
 const PAD := {jump = JOY_BUTTON_A, interact = JOY_BUTTON_X, care = JOY_BUTTON_Y, whistle = JOY_BUTTON_DPAD_UP, map = JOY_BUTTON_BACK, pause = JOY_BUTTON_START, sprint = JOY_BUTTON_RIGHT_SHOULDER, journal = JOY_BUTTON_DPAD_RIGHT, horse_menu = JOY_BUTTON_DPAD_LEFT, inventory = JOY_BUTTON_DPAD_DOWN}
 const AXES := {forward = [JOY_AXIS_LEFT_Y, -1.0], back = [JOY_AXIS_LEFT_Y, 1.0], left = [JOY_AXIS_LEFT_X, -1.0], right = [JOY_AXIS_LEFT_X, 1.0], look_left = [JOY_AXIS_RIGHT_X, -1.0], look_right = [JOY_AXIS_RIGHT_X, 1.0], look_up = [JOY_AXIS_RIGHT_Y, -1.0], look_down = [JOY_AXIS_RIGHT_Y, 1.0]}

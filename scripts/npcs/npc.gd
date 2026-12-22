@@ -50,7 +50,7 @@ func _process(delta: float) -> void:
 	var want := _yaw
 	if Main.player and Main.player.global_position.distance_to(global_position) < 4.5:
 		var d := Main.player.global_position - global_position
-		want = atan2(d.x, d.z)
+		want = atan2(d.x, d.z) + (0.4 if Main.player.cam.partner == self else 0.0) # half towards the camera
 	rotation.y = lerp_angle(rotation.y, want, 1.0 - exp(-3.0 * delta))
 	visual.drive_foot(0.0)
 	_fidget -= delta
