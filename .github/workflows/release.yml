@@ -1,0 +1,18 @@
+name: Publish Windows build
+on:
+  push:
+    branches: [windows-build]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - run: |
+          echo "5559ecd281bd287d0dab261b2688366185879b8f5093174a2b020874eb284814  StarlightValley-Windows.zip" | sha256sum -c
+          gh release create v1.0.0 StarlightValley-Windows.zip --repo "$GITHUB_REPOSITORY" --target main --title "Starlight Valley 1.0.0" --notes-file notes.md
